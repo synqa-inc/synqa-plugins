@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a problem with the catalog or a plugin
+labels: [fix]
+body:
+  - type: markdown
+    attributes:
+      value: Use [private vulnerability reporting](https://github.com/synqa-inc/synqa-plugins/security/advisories/new) for security problems. Remove personal information and credentials from anything you post here.
+  - type: input
+    id: version
+    attributes:
+      label: Affected plugin and version
+      description: Include the Synqa Labs version if the problem happens in the app.
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Marketplace.
+        2. Select the affected plugin.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Attach screenshots if they help explain the problem.
