@@ -2,13 +2,11 @@
 
 ## Report a problem privately
 
-If you find a security problem in this catalog or in a plugin listed here, report it through GitHub's private vulnerability reporting on this repository.
+If you find a security problem in this catalog or in a listed plugin, [report it privately on GitHub](https://github.com/synqa-inc/synqa-plugins/security/advisories/new). You can also open the repository's **Security** tab, choose **Advisories**, and select **Report a vulnerability**.
 
-1. Open the **Security** tab of this repository.
-2. Choose **Report a vulnerability**.
-3. Describe what you found, which plugin it affects and how to see it.
+Include the affected plugin and version, when applicable, along with the impact and steps to reproduce the problem. Keep credentials and personal information out of the report.
 
-Do not open a public issue or a public pull request for a security problem. Public reports put every user at risk before a fix exists.
+Use the private report for security problems. Public issues and pull requests are for ordinary bugs and feature requests.
 
 ## What happens next
 
