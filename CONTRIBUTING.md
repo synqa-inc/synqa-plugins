@@ -1,6 +1,6 @@
 # Contributing a plugin
 
-This repository is the plugin catalog that the Synqa Marketplace in Synqa Labs reads. You can propose a plugin by pull request.
+This repository is the plugin catalog for Synqa Labs. You can propose a new plugin or an update by pull request.
 
 ## What we accept at first
 
@@ -12,7 +12,7 @@ Allowed file types: `.json`, `.md`, `.txt`, `.png`, `.jpg`, `.webp` and `.svg`. 
 
 Put your plugin in its own folder, `plugins/<id>/`. The folder name is the plugin id. Use lowercase letters, digits and hyphens.
 
-- `synqa-plugin.json`: the plugin file. It must have `id`, `name`, `version` and `publisher`.
+- `synqa-plugin.json`: the plugin manifest. Set `manifestVersion` to `2` and `execution` to `data`. Include the `id`, `name`, `version`, `publisher`, a supported app version range in `engines.orca`, and the bundled files under `contributes`. See the [theme](plugins/midnight-theme/synqa-plugin.json), [icon](plugins/minimal-icons/synqa-plugin.json), and [syntax](plugins/systemd/synqa-plugin.json) examples.
 - `LICENSE`: the license of your plugin.
 - `NOTICE`: names every author and every source you used, with their licenses.
 
@@ -38,16 +38,16 @@ Add your plugin to `listed.json` in the same pull request:
 }
 ```
 
-The `id`, `publisher` and `version` must match your `synqa-plugin.json`. The `path` is always `plugins/<id>`. Write `pending` for `reviewer`. A Synqa reviewer replaces it with their name when they approve the plugin.
+The `id`, `publisher` and `version` must match your `synqa-plugin.json`. The `path` is always `plugins/<id>`. Write `pending` for `reviewer`. A Synqa reviewer fills in the review record.
 
 ## How a pull request goes
 
 1. Fork this repository and make a branch.
 2. Add your folder and your `listed.json` entry.
 3. Sign off every commit (see below).
-4. Open a pull request. An automatic check runs on it. Fix anything it reports.
-5. A Synqa reviewer reads your plugin. They may ask for changes.
-6. After the reviewer approves, the plugin is merged and shows up in the marketplace.
+4. Open a pull request. A maintainer reviews the changes before starting checks from a fork. Fix anything the checks report.
+5. A Synqa reviewer reads your plugin and may ask for changes.
+6. After review and passing checks, a maintainer can merge the submission. To publish the plugin in Marketplace, a maintainer adds a release entry to [synqa-catalog.json](synqa-catalog.json) with its version, the commit containing the plugin, and its content hash. The submission record in `listed.json` is used for review.
 
 Nothing is merged without review.
 
@@ -67,4 +67,4 @@ A plugin id and its publisher never change once people have installed it.
 
 ## Removal
 
-To remove a plugin, open a pull request that deletes its folder and its `listed.json` entry. Synqa may also remove a plugin that breaks these rules, or that has a security problem. To report a problem, see `SECURITY.md`.
+Use the [issue forms](https://github.com/synqa-inc/synqa-plugins/issues/new/choose) for removal requests, ordinary bugs, or feature requests. A maintainer removes the Marketplace catalog entry and updates the plugin folder and its submission or import record as needed. Report security problems privately using [SECURITY.md](SECURITY.md).
