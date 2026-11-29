@@ -4,7 +4,7 @@ This is the public plugin catalog for Synqa Labs. It contains editor and termina
 
 ## Install a plugin
 
-In Synqa Labs, open **Settings → Plugins**, type the plugin’s name in **Search plugins**, and select **Install**. Each release in [synqa-catalog.json](synqa-catalog.json) is pinned to a Git commit and a content hash.
+In Synqa Labs, open **Settings → Plugins**, type the plugin’s name in **Search plugins**, and select **Install**. If a confirmation appears, review it and select **Install** again. Each release in [synqa-catalog.json](synqa-catalog.json) is pinned to a Git commit and a content hash.
 
 ## What the plugins can access
 
