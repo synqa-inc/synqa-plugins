@@ -1,0 +1,60 @@
+# AI review, started only by a maintainer's ai-review label. It reads the pull
+# request through the API and never checks out or runs its code.
+name: AI review
+
+on:
+  # Needed so a fork's pull request can be reviewed; safe because only a label starts it
+  # and no job checks out or runs the pull request's code.
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types: [labeled]
+
+permissions: {}
+
+# Per label, so adding another label doesn't cancel a review.
+concurrency:
+  group: ai-review-${{ github.event.pull_request.number }}-${{ github.event.label.name }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Review
+    # Only a person's label: one added by an app or bot is ignored.
+    if: github.event.label.name == 'ai-review' && github.event.sender.type == 'User'
+    environment: ai-review
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Read-only: it reads the pull request through the API and can't write anything.
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      comment: ${{ steps.review.outputs.comment }}
+    steps:
+      - id: review
+        uses: synqa-inc/synqa-public-checks/.github/actions/ai-review@d6c3afcae98ebc9417c892d0873393ddfb8550db # main, 2026-11-30
+        with:
+          api-url: ${{ vars.AI_REVIEW_URL }}
+          model: ${{ vars.AI_REVIEW_MODEL }}
+          api-key: ${{ secrets.AI_REVIEW_KEY }}
+
+  post:
+    name: Post
+    needs: review
+    if: always() && github.event.label.name == 'ai-review' && github.event.sender.type == 'User'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Only to post the comment and take the label off. It checks out nothing.
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Post the review and take the label off
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMENT: ${{ needs.review.outputs.comment }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -n "$COMMENT" ]; then
+            printf '%s' "$COMMENT" | base64 -d > comment.md
+            gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" -F body=@comment.md --silent
+          fi
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$NUMBER/labels/ai-review" --silent || true
