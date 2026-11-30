@@ -46,7 +46,7 @@ The `id`, `publisher` and `version` must match your `synqa-plugin.json`. The `pa
 2. Add your folder and your `listed.json` entry.
 3. Sign off every commit (see below).
 4. Open a pull request. A maintainer reviews the changes before starting checks from a fork. Fix anything the checks report.
-5. A Synqa reviewer reads your plugin and may ask for changes.
+5. A Synqa reviewer reads your plugin and may ask for changes. After reading it, a maintainer may also add the `ai-review` label, which posts an AI-generated comment. It is advice only: it never approves or blocks anything.
 6. After review and passing checks, a maintainer can merge the submission. To publish the plugin in Marketplace, a maintainer adds a release entry to [synqa-catalog.json](synqa-catalog.json) with its version, the commit containing the plugin, and its content hash. The submission record in `listed.json` is used for review.
 
 Nothing is merged without review.
