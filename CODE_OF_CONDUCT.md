@@ -38,4 +38,4 @@ If someone breaks this code of conduct, the maintainers listed in `.github/CODEO
 - lock a discussion
 - block an account from the repository
 
-To report a problem, contact one of the maintainers on GitHub. Report security problems privately as SECURITY.md says.
+To report a problem in public, open an issue. To report it privately, use the private reporting form described in SECURITY.md and say it is about conduct; only the maintainers can read it.
