@@ -12,4 +12,4 @@
 
 ## If this goes wrong, how do we undo it?
 
-## Did you add a change note in `.changes/` and update ISSUES.md? If not, why not?
+## Did you add a change note in `.changes/` and update ISSUES.md? If not, why not? (Submitting a plugin from outside? No note needed: the maintainer adds it.)
