@@ -1,0 +1,15 @@
+# Dependency updates. This repo has no npm packages, so only the GitHub
+# Actions its workflows use are kept up to date: one grouped pull request a
+# month. The cooldown waits a week after a release, so a bad release is
+# usually caught and pulled before it reaches this repo.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
