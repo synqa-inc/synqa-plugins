@@ -6,6 +6,12 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request cancels that pull request's older run, so
+# shared Actions minutes aren't spent on a commit nobody will merge.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   plugin-checks:
     name: Plugin checks
@@ -18,7 +24,18 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-      - name: Self-check of the script
-        run: node --test .github/scripts/check-plugins.test.mjs
-      - name: Check the plugins
-        run: node .github/scripts/check-plugins.mjs
+      - name: Run the one check command
+        run: sh scripts/check.sh
+
+  # The Synqa standards look for a check named build on every pull request.
+  # It passes only when Plugin checks passed, so a failed or skipped check
+  # can't count as a pass. Keep "Plugin checks" too: the repo's ruleset
+  # requires it by that name.
+  build:
+    needs: [plugin-checks]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Plugin checks passed
+        run: test "${{ needs.plugin-checks.result }}" = "success"
