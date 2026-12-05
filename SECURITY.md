@@ -6,7 +6,7 @@ If you find a security problem in this catalog or in a listed plugin, [report it
 
 Include the affected plugin and version, when applicable, along with the impact and steps to reproduce the problem. Keep credentials and personal information out of the report.
 
-Use the private report for security problems. Public issues and pull requests are for ordinary bugs and feature requests.
+Use the private report for security problems, and for conduct problems you'd rather not raise in public (CODE_OF_CONDUCT.md). Public issues and pull requests are for ordinary bugs and feature requests.
 
 ## What happens next
 
